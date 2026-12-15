@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SketchSync collaborative digital whiteboard — HTML prototype.">
+    <title>SketchSync | Digital Whiteboard</title>
+</head>
+<body>
+    <!-- Phase 1: semantic HTML only. No CSS, JavaScript or backend. -->
+    <header>
+        <h1>SketchSync</h1>
+        <p>Sketch Together. Think Together.</p>
+        <nav aria-label="Main navigation">
+            <a href="#whiteboard">Whiteboard</a> |
+            <a href="#workspace">My Boards</a> |
+            <a href="#collaboration">Collaborate</a> |
+            <a href="#help">Help</a>
+        </nav>
+    </header>
+
+    <main>
+        <p><strong>HTML prototype:</strong> This page shows the interface structure. Drawing, saving, invitations, chat, voice and export will be connected in later phases.</p>
+
+        <!-- Board information and actions -->
+        <section id="whiteboard" aria-labelledby="board-heading">
+            <h2 id="board-heading">Whiteboard</h2>
+            <label for="board-title">Board name:</label>
+            <input type="text" id="board-title" name="boardTitle" value="Untitled Whiteboard" maxlength="100">
+            <p>Mode: Personal workspace | Save status: Not connected</p>
+            <p>
+                <button type="button" disabled>New board</button>
+                <button type="button" disabled>Save board</button>
+                <a href="#collaboration">Invite collaborators</a> |
+                <a href="#export">Export &amp; download</a>
+            </p>
+
+            <!-- Native HTML controls are selectable; drawing logic comes later. -->
+            <section aria-labelledby="toolbar-heading">
+                <h3 id="toolbar-heading">Drawing toolbar</h3>
+                <fieldset>
+                    <legend>Choose a tool</legend>
+                    <label><input type="radio" name="tool" value="select"> Select</label>
+                    <label><input type="radio" name="tool" value="pen" checked> Pen</label>
+                    <label><input type="radio" name="tool" value="highlighter"> Highlighter</label>
+                    <label><input type="radio" name="tool" value="eraser"> Eraser</label>
+                    <label><input type="radio" name="tool" value="line"> Line</label>
+                    <label><input type="radio" name="tool" value="arrow"> Arrow</label>
+                    <label><input type="radio" name="tool" value="rectangle"> Rectangle</label>
+                    <label><input type="radio" name="tool" value="ellipse"> Ellipse</label>
+                    <label><input type="radio" name="tool" value="text"> Text</label>
+                    <label><input type="radio" name="tool" value="pan"> Hand / Pan</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Tool properties</legend>
+                    <label for="stroke-color">Stroke colour:</label>
+                    <input type="color" id="stroke-color" value="#222222">
+                    <label for="stroke-width">Stroke width (px):</label>
+                    <input type="number" id="stroke-width" min="1" max="50" value="4">
+                    <label for="opacity">Opacity (%):</label>
+                    <input type="number" id="opacity" min="0" max="100" value="100">
+                    <label for="background-color">Background:</label>
+                    <input type="color" id="background-color" value="#ffffff">
+                </fieldset>
+                <p>
+                    <button type="button" disabled>Undo</button>
+                    <button type="button" disabled>Redo</button>
+                    <button type="button" disabled>Clear canvas</button>
+                    <button type="button" disabled>Zoom out</button>
+                    <span>100%</span>
+                    <button type="button" disabled>Zoom in</button>
+                    <button type="button" disabled>Fit to screen</button>
+                </p>
+            </section>
+
+            <!-- The canvas is an HTML element; JavaScript will render drawing strokes. -->
+            <fieldset>
+                <legend>Drawing canvas</legend>
+                <canvas id="drawing-canvas" width="800" height="450" aria-label="Whiteboard drawing surface" aria-describedby="canvas-status">
+                    Your browser does not support HTML Canvas.
+                </canvas>
+                <p id="canvas-status">Canvas placeholder — drawing is not yet enabled.</p>
+            </fieldset>
+
+            <details id="tablet-settings">
+                <summary>Graphics tablet and stylus settings</summary>
+                <p>Planned support for compatible XP-Pen, Wacom, Huion and other pen devices.</p>
+                <p>Input device: Not detected</p>
+                <label><input type="checkbox" name="pressure" checked> Pressure sensitivity</label><br>
+                <label><input type="checkbox" name="tilt"> Tilt sensitivity</label><br>
+                <label><input type="checkbox" name="penOnly"> Pen-only mode</label><br>
+                <label><input type="checkbox" name="smoothing" checked> Stroke smoothing</label>
+                <p>Hardware detection and these settings require JavaScript and compatible drivers.</p>
+            </details>
+        </section>
+
+        <!-- Collaboration is optional: the board opens in personal mode. -->
+        <section id="collaboration" aria-labelledby="collaboration-heading">
+            <h2 id="collaboration-heading">Collaborate</h2>
+            <p>Invite people to your existing whiteboard whenever you are ready.</p>
+            <fieldset>
+                <legend>Invite a collaborator</legend>
+                <label for="invite-email">Email address:</label>
+                <input type="email" id="invite-email" name="inviteEmail" placeholder="name@example.com">
+                <label for="permission">Permission:</label>
+                <select id="permission" name="permission">
+                    <option value="editor">Can edit</option>
+                    <option value="viewer">Can view</option>
+                </select>
+                <button type="button" disabled>Send invitation</button>
+                <button type="button" disabled>Copy private invite link</button>
+            </fieldset>
+            <h3>Participants</h3>
+            <p>Only you (prototype). No live participants connected.</p>
+            <button type="button" disabled>Manage access</button>
+        </section>
+
+        <section id="voice" aria-labelledby="voice-heading">
+            <h2 id="voice-heading">Live voice</h2>
+            <p>Voice status: Not connected. Microphone: Off.</p>
+            <button type="button" disabled>Join voice call</button>
+            <button type="button" disabled>Mute / unmute</button>
+            <button type="button" disabled>Leave call</button>
+            <p>Microphone permission will be requested only when a user chooses to join a call.</p>
+        </section>
+
+        <section id="chat" aria-labelledby="chat-heading">
+            <h2 id="chat-heading">Board chat</h2>
+            <div id="chat-messages" role="log" aria-label="Chat messages" aria-live="polite">
+                <p>No messages yet.</p>
+            </div>
+            <label for="chat-message">Message:</label><br>
+            <textarea id="chat-message" name="message" rows="3" cols="40" maxlength="2000" placeholder="Type a message..."></textarea><br>
+            <button type="button" disabled>Send message</button>
+        </section>
+
+        <section id="export" aria-labelledby="export-heading">
+            <h2 id="export-heading">Export &amp; download</h2>
+            <fieldset>
+                <legend>Export options</legend>
+                <label for="export-name">File name:</label>
+                <input type="text" id="export-name" value="SketchSync-board">
+                <label for="export-format">File format:</label>
+                <select id="export-format">
+                    <option value="png">PNG image</option>
+                    <option value="jpeg">JPEG image</option>
+                    <option value="pdf">PDF document</option>
+                    <option value="svg">SVG vector image</option>
+                    <option value="json">JSON editable backup</option>
+                </select>
+                <label for="export-area">Area:</label>
+                <select id="export-area">
+                    <option value="all">Entire board</option>
+                    <option value="visible">Visible area</option>
+                    <option value="selection">Selected region</option>
+                </select>
+                <label><input type="checkbox" id="transparent-background"> Transparent background (supported formats)</label>
+                <button type="button" disabled>Download canvas</button>
+            </fieldset>
+            <details>
+                <summary>Import a saved board</summary>
+                <label for="import-file">Choose a JSON board file:</label>
+                <input type="file" id="import-file" accept=".json,application/json">
+                <button type="button" disabled>Import board</button>
+            </details>
+        </section>
+
+        <section id="workspace" aria-labelledby="workspace-heading">
+            <h2 id="workspace-heading">My boards</h2>
+            <label for="board-search">Search boards:</label>
+            <input type="search" id="board-search" placeholder="Search by board name">
+            <p>No saved boards available in this HTML prototype.</p>
+            <button type="button" disabled>Create new board</button>
+            <details>
+                <summary>Version history</summary>
+                <p>No saved versions yet.</p>
+            </details>
+        </section>
+
+        <section id="help" aria-labelledby="help-heading">
+            <h2 id="help-heading">Help &amp; support</h2>
+            <details>
+                <summary>Do I need to create a room?</summary>
+                <p>No. SketchSync is designed to open a personal whiteboard first. You can invite collaborators later.</p>
+            </details>
+            <details>
+                <summary>Can I use a graphics tablet?</summary>
+                <p>Planned stylus support will depend on the tablet, driver, operating system and browser.</p>
+            </details>
+            <details>
+                <summary>Can I download my whiteboard?</summary>
+                <p>PNG, JPEG, PDF, SVG and JSON export options are planned. They are not yet functional in this HTML-only version.</p>
+            </details>
+        </section>
+    </main>
+    <footer>
+        <hr>
+        <p>SketchSync | Phase 1 — HTML structure</p>
+        <a href="#whiteboard">Back to whiteboard</a>
+    </footer>
+</body>
+</html>
