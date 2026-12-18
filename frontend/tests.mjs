@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { publicBackendOrigin } from "./vite.config.js";
 import { starter } from "./src/starter.js";
 import {
   applyOperation,
@@ -9,6 +10,29 @@ import {
   bounds,
   newBoard,
 } from "./src/model.js";
+
+test("backend origin supports Vercel, existing Vite settings and local builds", () => {
+  assert.equal(publicBackendOrigin({}), "");
+  assert.equal(
+    publicBackendOrigin({ BACKEND_ORIGIN: " api.example.com/ " }),
+    "https://api.example.com",
+  );
+  assert.equal(
+    publicBackendOrigin({
+      VITE_BACKEND_ORIGIN: "http://localhost:8080",
+      BACKEND_ORIGIN: "https://api.example.com",
+    }),
+    "http://localhost:8080",
+  );
+  for (const value of [
+    "https://user:pass@api.example.com",
+    "https://api.example.com/api",
+    "mysql://db.example.com",
+  ]) {
+    assert.throws(() => publicBackendOrigin({ BACKEND_ORIGIN: value }));
+  }
+});
+
 test("sample board round-trips without sharing identity or chat", () => {
   const b = starter();
   b.messages.push({ text: "Testing" });

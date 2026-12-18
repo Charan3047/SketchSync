@@ -35,10 +35,10 @@ The Dockerfile binds to all container interfaces. When launching the JAR directl
 
 1. Push the repository to GitHub. In Vercel, create a project from that repository.
 2. Set **Root Directory** to **frontend**. The [project configuration](../frontend/vercel.json) selects Vite, installs dependencies with `npm ci`, runs `npm run build` and publishes `dist`.
-3. Set **`VITE_BACKEND_ORIGIN`** to the backend HTTPS origin, such as `https://api.example.com`. Omit `/api` and `/live`. This value is public. Keep database credentials and TURN secrets on the backend.
+3. In **Settings → Environment Variables**, set **`BACKEND_ORIGIN`** for **Production** to the public backend HTTPS origin, such as `https://api.example.com`. Omit `/api` and `/live`. The URL will be visible in the browser. Keep database credentials and TURN secrets on the backend.
 4. Deploy, attach the frontend domain, and confirm the backend's `FRONTEND_ORIGIN` matches the address in the browser. Redeploy the frontend after changing its build variables. Restart Spring Boot after changing its settings.
 
-Vite embeds public environment variables during the build. With `VITE_BACKEND_ORIGIN` unset, the client uses its own origin for the local Vite proxy and desktop JAR. [Vercel project roots](https://vercel.com/docs/monorepos) · [Vite environment variables](https://vercel.com/docs/frameworks/frontend/vite#environment-variables)
+Vite embeds the origin during the build. Existing projects can keep `VITE_BACKEND_ORIGIN`, which takes precedence if both variables have values. With both unset, the client uses its own origin for the local Vite proxy and desktop JAR. [Vercel project roots](https://vercel.com/docs/monorepos) · [Vite environment variables](https://vercel.com/docs/frameworks/frontend/vite#environment-variables)
 
 ### Using a vercel.app URL
 
