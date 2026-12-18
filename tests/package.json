@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "sketchsync-tests",
+  "dependencies": {
+    "ws": "^8.23.3"
+  }
+}

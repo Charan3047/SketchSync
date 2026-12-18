@@ -1,0 +1,39 @@
+name: Build and test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            tests/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Test React and package the desktop app
+        run: sh scripts/rebuild.sh
+      - name: Check live editing and reconnects with an isolated database
+        env:
+          DB_URL: jdbc:h2:mem:ci;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+          SKETCHSYNC_URL: http://127.0.0.1:8080
+        run: |
+          npm ci --prefix tests
+          java -jar sketchsync.jar &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --fail --silent --show-error --retry 12 --retry-delay 2 --retry-connrefused \
+            --output /dev/null "$SKETCHSYNC_URL/api/session"
+          node tests/client.mjs

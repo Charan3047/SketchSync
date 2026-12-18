@@ -1,0 +1,47 @@
+# Local settings and database state
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.p12
+*.jks
+data/
+*.mv.db
+*.trace.db
+*.sql.gz
+*.dump
+
+# Dependencies and builds
+node_modules/
+dist/
+target/
+*.jar
+*.class
+*.log
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local project history and compatibility shortcuts
+/AGENTS.md
+/SKETCHSYNC-CONTEXT.md
+/history/
+/.github/modernize/
+/START-HERE.txt
+/START-LOCAL.cmd
+/START-MYSQL.cmd
+/STOP-MYSQL.cmd
+/rebuild.cmd
+/rebuild.sh
+/start-mysql.sh
+
+# Editors and operating systems
+.idea/
+.vscode/
+.codex/
+*.iml
+.DS_Store
+Thumbs.db
