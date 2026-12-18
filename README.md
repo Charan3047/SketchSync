@@ -1,6 +1,6 @@
-# SketchSync
+# Drawn
 
-SketchSync is a collaborative whiteboard for sketching ideas, planning projects and talking through a design. Start on a private, blank canvas and invite others whenever you need a second pair of eyes.
+Drawn is a collaborative whiteboard for sketching ideas, planning projects and talking through a design. Start on a private, blank canvas and invite others whenever you need a second pair of eyes.
 
 [Quick start](#quick-start) · [User guide](docs/usage.md) · [Deployment](docs/deployment.md) · [Testing](TESTING.md)
 
@@ -8,7 +8,7 @@ SketchSync is a collaborative whiteboard for sketching ideas, planning projects 
 
 ## What you can do
 
-- **Draw together.** See strokes and named cursors as people move. Use a mouse, touch screen or stylus with optional pressure sensitivity.
+- **Draw together.** See strokes and cursors in real time. Names appear when three or more people are online. Use a mouse, touch screen or stylus with optional pressure sensitivity.
 - **Build a board.** Combine sketches, highlights, shapes, images and sticky notes. Press **F** for focus mode or switch between light and dark themes.
 - **Invite collaborators.** Add a username or create a single-use link. Give each person editor or viewer access, chat on the board and join a WebRTC voice call.
 - **Save and share work.** Restore a checkpoint or export a board as PNG, JPG, SVG, PDF or editable JSON. Importing JSON creates a new private board.

@@ -1,6 +1,43 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { publicBackendOrigin } from "./vite.config.js";
+import { groupPresent } from "./src/presence.js";
+import { api } from "./src/api.js";
+
+test("names appear with three people, ignoring duplicate tabs and incomplete peers", () => {
+  const peers = {
+    tab1: { name: "Alex", accountId: "b" },
+    tab2: { name: "Alex", accountId: "b" },
+    tab3: {},
+  };
+  assert.equal(groupPresent("a", peers), false);
+  peers.tab3 = { name: "Alex", accountId: "c" };
+  assert.equal(groupPresent("a", peers), true);
+  delete peers.tab3;
+  assert.equal(groupPresent("a", peers), false);
+});
+
+test("signup refreshes an expired session once and explains a blocked cookie", async (t) => {
+  globalThis.location = { origin: "http://localhost" };
+  t.after(() => {
+    delete globalThis.location;
+  });
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push(url.pathname);
+    if (url.pathname === "/api/session")
+      return Response.json({ csrf: "fresh" });
+    if (calls.length === 3 && options.headers["X-CSRF-TOKEN"] === "fresh")
+      return Response.json({ id: "new" });
+    return Response.json({ error: "Forbidden" }, { status: 403 });
+  });
+  assert.equal((await api("/signup", {})).id, "new");
+  assert.deepEqual(calls, ["/api/signup", "/api/session", "/api/signup"]);
+  await assert.rejects(api("/login", {}), /allow cookies/);
+  assert.equal(calls.length, 6);
+  await assert.rejects(api("/boards", {}), /Forbidden/);
+  assert.equal(calls.length, 7);
+});
 import { starter } from "./src/starter.js";
 import {
   applyOperation,

@@ -164,9 +164,13 @@ dialog {
 .brand .control:first-child {
   gap: 0;
 }
-.brand .control:first-child svg:first-child {
-  width: 27px;
-  height: 27px;
+.drawn-logo {
+  display: block;
+  mix-blend-mode: multiply;
+}
+[data-bs-theme="dark"] .drawn-logo {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
 .brand .titleBtn {
   min-width: 0;
@@ -264,18 +268,17 @@ dialog {
   margin-bottom: 12px;
 }
 
-.swatch,
-.custom {
+.swatch {
   width: 23px;
   height: 23px;
   background: var(--color);
+  box-shadow: inset 0 0 0 1px #53527538;
   border-radius: 50%;
   position: relative;
   flex: none;
   cursor: pointer;
 }
-.swatch:hover,
-.custom:hover {
+.swatch:hover {
   transform: scale(1.1);
 }
 .picked:after {
@@ -284,35 +287,6 @@ dialog {
   inset: -4px;
   border: 2px solid var(--color);
   border-radius: 100%;
-}
-.custom {
-  background: conic-gradient(
-    #ff7777,
-    #ffde71,
-    #76df8c,
-    #56c6ff,
-    #8678ff,
-    #ff77bf,
-    #ff7777
-  );
-  overflow: hidden;
-}
-.custom:after {
-  position: absolute;
-  inset: 5px;
-  background: white;
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-.custom input {
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-.ink-colours .custom {
-  min-height: 0;
 }
 .stroke-toggle {
   gap: 5px;
@@ -484,11 +458,7 @@ input[type="checkbox"] {
   width: 17px;
   height: 17px;
 }
-input[type="color"] {
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
+
 .formats {
   gap: 4px;
   margin-bottom: 15px;
@@ -759,13 +729,11 @@ a {
   ) {
   background: #373949;
 }
-[data-bs-theme="dark"] .brand .control:first-child path {
-  stroke: #aa90ff;
-}
+
 [data-bs-theme="dark"] :is(.save, p) {
   color: #bec0d4;
 }
-[data-bs-theme="dark"] :is(.stroke-toggle span, .custom:after) {
+[data-bs-theme="dark"] .stroke-toggle span {
   background: #eeeefa;
 }
 [data-bs-theme="dark"] :is(.formats, .connect, .brand) .active {
@@ -824,10 +792,7 @@ a {
   border-radius: 22px;
   box-shadow: 0 16px 50px #3b306811;
 }
-.accountCard b {
-  font-size: 21px;
-  letter-spacing: -0.9px;
-}
+
 .accountCard h1 {
   font-weight: 720;
   font-size: 25px;

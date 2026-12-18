@@ -1,4 +1,4 @@
-# Deploy SketchSync with Vercel
+# Deploy Drawn with Vercel
 
 Use Vercel for the React client and a persistent Java or Docker service for Spring Boot. Browsers connect directly to that service for both HTTP and WebSocket traffic. Keep the MySQL database on a private network accessible to the service.
 
@@ -42,7 +42,7 @@ Vite embeds the origin during the build. Existing projects can keep `VITE_BACKEN
 
 ### Using a vercel.app URL
 
-If the frontend uses `https://your-project.vercel.app` and the backend is on an unrelated domain, set `FRONTEND_ORIGIN` to that exact frontend URL, `COOKIE_SAME_SITE=none` and `SECURE_COOKIE=true`. Browsers that block third-party cookies may still prevent sign-in and live connections. Use sibling HTTPS subdomains for reliable sessions, or serve the bundled JAR from a single HTTPS origin. Preview URLs have distinct origins and need a matching test backend. [Browser cookie policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#controlling_third-party_cookies_with_samesite) · [Spring WebSocket origins](https://docs.spring.io/spring-framework/reference/web/websocket/server.html#websocket-server-allowed-origins)
+If the frontend uses `https://your-project.vercel.app` and the backend is on an unrelated domain, set `FRONTEND_ORIGIN` to that exact frontend URL, `COOKIE_SAME_SITE=none` and `SECURE_COOKIE=true`. Drawn marks the secure cross-site session cookie as `Partitioned` so supported browsers can keep a separate session for the board site. Browsers that disallow this cookie can still prevent sign-in and live connections. Use sibling HTTPS subdomains for reliable sessions, or serve the bundled JAR from a single HTTPS origin. Preview URLs have distinct origins and need a matching test backend. [Browser cookie policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#controlling_third-party_cookies_with_samesite) · [Spring WebSocket origins](https://docs.spring.io/spring-framework/reference/web/websocket/server.html#websocket-server-allowed-origins)
 
 ## 3. Verify the deployment
 

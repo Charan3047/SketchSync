@@ -10,6 +10,7 @@ export default function BoardSidebar({
   account,
   profile,
   peers,
+  showNames,
   messages,
   draft,
   setDraft,
@@ -87,7 +88,7 @@ export default function BoardSidebar({
                 key={m.id}
               >
                 <div className="message-meta">
-                  <b>{m.name}</b>
+                  {showNames && <b>{m.name}</b>}
                   <time>
                     {new Date(m.time).toLocaleTimeString([], {
                       hour: "2-digit",

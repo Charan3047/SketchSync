@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0.." || exit /b 1
 if not exist "sketchsync.jar" (
- echo Run scripts\rebuild.cmd first to build SketchSync.
+ echo Run scripts\rebuild.cmd first to build Drawn.
  pause
  exit /b 1
 )

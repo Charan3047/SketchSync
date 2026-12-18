@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 if [ ! -f sketchsync.jar ]; then
-  echo "Run sh scripts/rebuild.sh first to build SketchSync." >&2
+  echo "Run sh scripts/rebuild.sh first to build Drawn." >&2
   exit 1
 fi
 umask 077

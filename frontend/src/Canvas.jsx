@@ -39,6 +39,7 @@ export default forwardRef(function Canvas(
     onDevice,
     onCursor,
     peers,
+    showNames,
     profile,
     readonly,
   },
@@ -63,6 +64,7 @@ export default forwardRef(function Canvas(
     pan,
     size,
     peers,
+    showNames,
     theme,
     profile,
   };
@@ -132,8 +134,14 @@ export default forwardRef(function Canvas(
         paintObject(ctx, peer.preview, dark);
     }
     for (const [id, peer] of participants)
-      paintCursor(ctx, id, peer.name, peer.pos, view.current);
-    if (action.current?.kind === "draw")
+      paintCursor(
+        ctx,
+        id,
+        latest.current.showNames ? peer.name : null,
+        peer.pos,
+        view.current,
+      );
+    if (latest.current.showNames && action.current?.kind === "draw")
       paintCursor(
         ctx,
         sessionId,

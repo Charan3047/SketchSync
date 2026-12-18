@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SketchSync collaborative digital whiteboard — HTML prototype.">
-    <title>SketchSync | Digital Whiteboard</title>
+    <meta name="description" content="Drawn collaborative digital whiteboard — HTML prototype.">
+    <title>Drawn | Digital Whiteboard</title>
 </head>
 <body>
     <!-- Phase 1: semantic HTML only. No CSS, JavaScript or backend. -->
     <header>
-        <h1>SketchSync</h1>
+        <h1><img src="frontend/public/drawn.svg" alt="" width="32" height="32"> Drawn</h1>
         <p>Sketch Together. Think Together.</p>
         <nav aria-label="Main navigation">
             <a href="#whiteboard">Whiteboard</a> |
@@ -54,13 +54,29 @@
                 <fieldset>
                     <legend>Tool properties</legend>
                     <label for="stroke-color">Stroke colour:</label>
-                    <input type="color" id="stroke-color" value="#222222">
+                    <select id="stroke-color">
+                        <option value="#282835">Charcoal</option>
+                        <option value="#7849ed">Violet</option>
+                        <option value="#3981ef">Blue</option>
+                        <option value="#29b581">Green</option>
+                        <option value="#ffbf35">Yellow</option>
+                        <option value="#fb7251">Orange</option>
+                        <option value="#ed659a">Pink</option>
+                    </select>
                     <label for="stroke-width">Stroke width (px):</label>
                     <input type="number" id="stroke-width" min="1" max="50" value="4">
                     <label for="opacity">Opacity (%):</label>
                     <input type="number" id="opacity" min="0" max="100" value="100">
                     <label for="background-color">Background:</label>
-                    <input type="color" id="background-color" value="#ffffff">
+                    <select id="background-color">
+                        <option value="#ffffff">White</option>
+                        <option value="#ffea93">Cream</option>
+                        <option value="#fbc8dc">Rose</option>
+                        <option value="#bfead9">Mint</option>
+                        <option value="#c3dfff">Sky</option>
+                        <option value="#dacbff">Lavender</option>
+                        <option value="#e5e7eb">Grey</option>
+                    </select>
                 </fieldset>
                 <p>
                     <button type="button" disabled>Undo</button>
@@ -139,7 +155,7 @@
             <fieldset>
                 <legend>Export options</legend>
                 <label for="export-name">File name:</label>
-                <input type="text" id="export-name" value="SketchSync-board">
+                <input type="text" id="export-name" value="Drawn-board">
                 <label for="export-format">File format:</label>
                 <select id="export-format">
                     <option value="png">PNG image</option>
@@ -181,7 +197,7 @@
             <h2 id="help-heading">Help &amp; support</h2>
             <details>
                 <summary>Do I need to create a room?</summary>
-                <p>No. SketchSync is designed to open a personal whiteboard first. You can invite collaborators later.</p>
+                <p>No. Drawn is designed to open a personal whiteboard first. You can invite collaborators later.</p>
             </details>
             <details>
                 <summary>Can I use a graphics tablet?</summary>
@@ -195,7 +211,7 @@
     </main>
     <footer>
         <hr>
-        <p>SketchSync | Phase 1 — HTML structure</p>
+        <p>Drawn | Phase 1 — HTML structure</p>
         <a href="#whiteboard">Back to whiteboard</a>
     </footer>
 </body>

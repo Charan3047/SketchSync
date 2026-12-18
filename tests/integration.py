@@ -39,8 +39,10 @@ if sys.argv[1:]==['restart']:
         s=get(w,'state')['board']
         assert len(s['objects'])==2 and len(s['messages'])==1 and s['title']=='Persistent'
     print('PASS login and saved board, drawings and chat after server restart');sys.exit()
-a=Client('owner'); b=Client('peer')
-print('PASS two authenticated sessions')
+a=Client('owner'); b=Client('peer'); c=Client('third')
+assert len({client.user['id'] for client in (a,b,c)}) == 3
+assert Client('third',True).user['id'] == c.user['id']
+print('PASS three independent signups and third account login')
 board=a.call('/boards',{'title':'Integration check','background':'#ffffff','objects':[]})['id']
 path='/boards/'+board
 assert b.call('/boards')==[]
@@ -58,9 +60,9 @@ with a.socket(board) as x,b.socket(board) as y:
     assert get(y,'state')['board']['permission']=='viewer'
     x.send(json.dumps({'type':'hello','payload':{}}))
     hello=get(y,'hello')
-    assert hello['payload']=={'name':'owner','viewer':False}
-    y.send(json.dumps({'type':'here','target':hello['sender'],'payload':{'name':'forged','viewer':False}}))
-    assert get(x,'here')['payload']=={'name':'peer','viewer':True}
+    assert hello['payload']=={'name':'owner','viewer':False,'accountId':a.user['id']}
+    y.send(json.dumps({'type':'here','target':hello['sender'],'payload':{'name':'forged','viewer':False,'accountId':a.user['id']}}))
+    assert get(x,'here')['payload']=={'name':'peer','viewer':True,'accountId':b.user['id']}
     print('PASS live greetings and server-verified participant names and permissions')
     send(y,rectangle('bad'));get(y,'rejected')
     rid=send(x,rectangle('first'));get(x,'op')

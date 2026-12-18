@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { api, go } from "./api";
-import App, { Logo } from "./App";
+import App from "./App";
+import { Logo } from "./BoardControls";
 import { newBoard } from "./model";
 import { initialTheme } from "./theme";
 import { Copy, UserPlus, Trash2 } from "lucide-react";
@@ -13,11 +14,17 @@ export default function Account() {
     [error, warn] = useState(""),
     [signup, toggle] = useState(false);
   const link = location.hash.match(/^#join=([0-9a-f-]{72})$/)?.[1];
-  async function load() {
+  async function load(afterAuth = false) {
     const s = await api("/session");
     window.sketchSyncIce = s.ice || [];
     setUser(s.user);
-    if (!s.user) return;
+    if (!s.user) {
+      if (afterAuth)
+        throw Error(
+          "Drawn couldn't keep you signed in. Allow cookies for this site and sign in again.",
+        );
+      return;
+    }
     if (link) return;
     const list = await api("/boards");
     const id = new URLSearchParams(location.search).get("board");
@@ -48,7 +55,7 @@ export default function Account() {
         return;
       }
       await api(signup ? "/signup" : "/login", body);
-      await load();
+      await load(true);
     } catch (err) {
       warn(err.message);
     } finally {
@@ -59,10 +66,7 @@ export default function Account() {
   return (
     <main className="accountPage">
       <section className="accountCard">
-        <div className="d-flex align-items-center gap-2">
-          <Logo />
-          <b>SketchSync</b>
-        </div>
+        <Logo full />
         {busy ? (
           <p role="status">Opening workspace…</p>
         ) : user && !link ? (
@@ -79,7 +83,7 @@ export default function Account() {
                 ? "Board invitation"
                 : signup
                   ? "Create your account"
-                  : "Sign in to SketchSync"}
+                  : "Sign in to Drawn"}
             </h1>
             {link && (
               <p>

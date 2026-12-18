@@ -160,7 +160,10 @@ class Live extends TextWebSocketHandler {
           case "hello", "here" -> {
             String role = room.access(p.board, p.user);
             String name = room.displayName(p.user);
-            msg.putObject("payload").put("viewer", role.equals("viewer")).put("name", name);
+            msg.putObject("payload")
+                .put("accountId", p.user)
+                .put("viewer", role.equals("viewer"))
+                .put("name", name);
           }
           case "bye",
               "voice:join",

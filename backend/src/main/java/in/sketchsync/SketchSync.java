@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.*;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.boot.web.embedded.tomcat.TomcatContextCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -38,6 +39,18 @@ public class SketchSync {
 
   public static void main(String[] args) {
     SpringApplication.run(SketchSync.class, args);
+  }
+
+  // Keep the session scoped to the top-level site for split HTTPS deployments.
+  @Bean
+  TomcatContextCustomizer sessionCookies(
+      @Value("${server.servlet.session.cookie.secure}") boolean secure,
+      @Value("${server.servlet.session.cookie.same-site}") String sameSite) {
+    return context -> {
+      if (!frontendOrigin.isEmpty() && secure && "none".equalsIgnoreCase(sameSite)) {
+        context.setUsePartitioned(true);
+      }
+    };
   }
 
   @Bean

@@ -104,7 +104,7 @@ export function applyOperation(board, op) {
 // Never trust imported data. Reject invalid structure and cap file size in UI.
 export function validateImport(raw) {
   if (!raw || !Array.isArray(raw.objects) || raw.objects.length > 10000)
-    throw new Error("Invalid SketchSync board.");
+    throw new Error("Invalid Drawn board.");
   const finite = (n) =>
     typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= 100000;
   const hex = (c) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);

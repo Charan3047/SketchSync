@@ -23,7 +23,7 @@ export function region(objects) {
   };
 }
 export async function download(board, fmt, name, area, scale, transparent) {
-  const clean = name.trim().replace(/[\\/:*?"<>|]/g, "-") || "SketchSync";
+  const clean = name.trim().replace(/[\\/:*?"<>|]/g, "-") || "Drawn";
   let blob;
   if (fmt === "json")
     blob = new Blob([JSON.stringify({ ...board, messages: [] })], {

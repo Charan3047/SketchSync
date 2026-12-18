@@ -13,8 +13,16 @@ export function participantColour(id) {
   return colours[Math.abs(hash) % colours.length];
 }
 
+export function groupPresent(accountId, peers) {
+  const people = new Set([accountId]);
+  for (const [tab, peer] of Object.entries(peers)) {
+    if (peer.name) people.add(peer.accountId || tab);
+  }
+  return people.size > 2;
+}
+
 export function paintCursor(ctx, id, name, pos, view, local = false) {
-  if (!name || !pos) return;
+  if (!pos) return;
   const { scale, x, y, w, h } = view;
   const px = x + pos.x * scale,
     py = y + pos.y * scale;
@@ -29,6 +37,10 @@ export function paintCursor(ctx, id, name, pos, view, local = false) {
     ctx.lineWidth = 2;
     ctx.fill(arrow);
     ctx.stroke(arrow);
+  }
+  if (!name) {
+    ctx.restore();
+    return;
   }
   ctx.font = '600 12px "DM Sans Variable", sans-serif';
   const width = Math.min(168, ctx.measureText(name).width + 14);

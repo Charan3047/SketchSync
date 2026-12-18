@@ -46,6 +46,8 @@ import {
   PenLine,
   SlidersHorizontal,
 } from "lucide-react";
+import { ColourChoices, Logo } from "./BoardControls";
+import { groupPresent } from "./presence.js";
 import { darkPaper, visibleInk, initialTheme, themeKey } from "./theme.js";
 import Canvas from "./Canvas";
 import { newBoard, uid, validateImport, translate, sessionId } from "./model";
@@ -69,15 +71,6 @@ const tools = [
   ["arrow", MoveUpRight, "Arrow", "A"],
   ["text", Type, "Text", "T"],
   ["note", StickyNote, "Sticky note", "N"],
-];
-const swatches = [
-  ["Charcoal", "#282835"],
-  ["Violet", "#7849ed"],
-  ["Blue", "#3981ef"],
-  ["Green", "#29b581"],
-  ["Yellow", "#ffbf35"],
-  ["Orange", "#fb7251"],
-  ["Pink", "#ed659a"],
 ];
 const paper = ["#ffea93", "#fbc8dc", "#bfead9", "#c3dfff", "#dacbff"];
 const clamp = (z) => Math.min(4, Math.max(0.1, z));
@@ -120,25 +113,6 @@ function Modal({ title, children, close }) {
     </dialog>
   );
 }
-export function Logo() {
-  return (
-    <svg
-      width="35"
-      height="35"
-      viewBox="0 0 38 38"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M8 17C12 10 26 2 28 6C31 11 3 21 5 27C7 32 31 12 33 18C35 23 16 35 13 32C11 30 20 26 27 26"
-        stroke="#7247ef"
-        strokeWidth="4.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 export default function App({ account, initialBoard }) {
   const [theme, setTheme] = useState(initialTheme);
   const isDark = theme === "dark";
@@ -172,7 +146,7 @@ export default function App({ account, initialBoard }) {
     [zoom, setZoom] = useState(1),
     [grid, setGrid] = useState(true),
     [selected, select] = useState(null);
-  const [chatOpen, setChatOpen] = useState(true);
+  const [chatOpen, setChatOpen] = useState(false);
   const [chatTab, setChatTab] = useState("chat");
   const [focusMode, setFocusMode] = useState(false);
   const chatVisible = chatOpen && !focusMode;
@@ -374,7 +348,7 @@ export default function App({ account, initialBoard }) {
     }
   }
   useEffect(() => {
-    document.title = board.title + " · SketchSync";
+    document.title = board.title + " · Drawn";
     history.replaceState(null, "", "/?board=" + board.id);
   }, [board.id, board.title]);
   useEffect(() => {
@@ -675,6 +649,7 @@ export default function App({ account, initialBoard }) {
     }
     close();
   }
+  const showNames = groupPresent(account.id, peers);
   const ink = current && current.type !== "art" ? current.color : config.color;
   const color = (c) => {
     if (["art", "image"].includes(current?.type)) return;
@@ -712,6 +687,7 @@ export default function App({ account, initialBoard }) {
         ref={canvas}
         board={displayBoard}
         peers={peers}
+        showNames={showNames}
         profile={profile}
         readonly={viewOnly}
         tool={tool}
@@ -1073,15 +1049,12 @@ export default function App({ account, initialBoard }) {
                       onChange={toggleTheme}
                     />
                   </label>
-                  <label>
-                    Canvas colour
-                    <input
-                      type="color"
-                      disabled={viewOnly}
-                      value={board.background}
-                      onChange={(e) => meta({ background: e.target.value })}
-                    />
-                  </label>
+                  <ColourChoices
+                    label="Canvas colour"
+                    value={board.background}
+                    disabled={viewOnly}
+                    onChange={(background) => meta({ background })}
+                  />
                   <label>
                     Dot grid
                     <input
@@ -1117,37 +1090,15 @@ export default function App({ account, initialBoard }) {
               {panel === "stroke" && (
                 <>
                   {!["art", "image"].includes(current?.type) && (
-                    <div
-                      className="ink-colours"
-                      role="group"
-                      aria-label="Stroke colour"
-                    >
-                      {swatches.map(([name, c]) => (
-                        <button
-                          key={c}
-                          title={name}
-                          aria-label={name}
-                          aria-pressed={c === ink}
-                          className={"swatch " + (c === ink ? "picked" : "")}
-                          style={{
-                            "--color": visibleInk(
-                              c,
-                              darkPaper(theme, board.background) &&
-                                current?.type !== "note",
-                            ),
-                          }}
-                          onClick={() => color(c)}
-                        />
-                      ))}
-                      <label className="custom" title="Custom colour">
-                        <input
-                          aria-label="Custom colour"
-                          type="color"
-                          value={ink}
-                          onChange={(e) => color(e.target.value)}
-                        />
-                      </label>
-                    </div>
+                    <ColourChoices
+                      label="Stroke colour"
+                      value={ink}
+                      dark={
+                        darkPaper(theme, board.background) &&
+                        current?.type !== "note"
+                      }
+                      onChange={color}
+                    />
                   )}
                   <StrokePanel
                     key={current?.id || tool}
@@ -1212,6 +1163,7 @@ export default function App({ account, initialBoard }) {
           tab={chatTab}
           setTab={setChatTab}
           close={() => setChatOpen(false)}
+          showNames={showNames}
           account={account}
           profile={profile}
           peers={peers}
@@ -1548,7 +1500,7 @@ export default function App({ account, initialBoard }) {
       )}
       {(!online || toast) && (
         <div className="notice" role="status">
-          {toast || "Connecting to SketchSync…"}
+          {toast || "Connecting to Drawn…"}
         </div>
       )}
     </main>

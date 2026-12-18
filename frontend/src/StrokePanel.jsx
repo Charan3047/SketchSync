@@ -1,3 +1,4 @@
+import { ColourChoices } from "./BoardControls";
 import React, { useRef } from "react";
 import { visibleInk } from "./theme.js";
 
@@ -157,18 +158,15 @@ export default function StrokePanel({
         </label>
       )}
       {(shape || (kind === "note" && selected)) && (
-        <label>
-          Fill colour
-          <input
-            type="color"
-            value={fill || config.fillColor}
-            onChange={(e) =>
-              selected
-                ? apply({ fill: e.target.value })
-                : settings({ fill: true, fillColor: e.target.value })
-            }
-          />
-        </label>
+        <ColourChoices
+          label="Fill colour"
+          value={fill || config.fillColor}
+          onChange={(colour) =>
+            selected
+              ? apply({ fill: colour })
+              : settings({ fill: true, fillColor: colour })
+          }
+        />
       )}
     </>
   );

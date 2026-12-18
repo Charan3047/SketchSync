@@ -8,6 +8,7 @@ export async function api(
   path,
   body,
   method = body === undefined ? "GET" : "POST",
+  retrySession = true,
 ) {
   const r = await fetch(backendUrl("/api" + path), {
     method,
@@ -19,12 +20,24 @@ export async function api(
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  if (r.status === 403 && (path === "/signup" || path === "/login")) {
+    // A login in another tab or an expired session can invalidate the form token.
+    if (retrySession) {
+      const session = await api("/session");
+      if (session.user)
+        throw Error("Another tab is signed in. Reload to continue.");
+      return api(path, body, method, false);
+    }
+    throw Error(
+      "Drawn couldn't keep your session. Open the board in your browser and allow cookies for this site, then try again.",
+    );
+  }
   const raw = await r.text();
   let data;
   try {
     data = raw && JSON.parse(raw);
   } catch {
-    throw Error("Cannot reach SketchSync. Check that Spring Boot is running.");
+    throw Error("Cannot reach Drawn. Check that Spring Boot is running.");
   }
   if (!r.ok)
     throw Error(

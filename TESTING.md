@@ -1,5 +1,13 @@
 # Verification
 
+## Drawn signup and collaboration checks
+
+Use an isolated database for these checks. For the split deployment test, serve the frontend and API on separate sites, set the exact frontend origin and enable secure cookies with `SameSite=None`.
+
+1. Open three separate Chrome profiles with third-party cookies restricted. Check the session cookie for the `Partitioned` flag. Register a different account in each profile. Clear the third profile's session cookie after opening the form and before submitting. The expired request should recover once and open the workspace.
+2. Confirm chat starts closed and pen settings contain seven preset colours. Check the wordmark and board icon in light and dark mode.
+3. Share one board with the other two users as editors. Join one at a time. With two people, check that remote pointers appear without labels. With three, verify cursor names and chat senders. After one leaves, the labels should disappear. Reload with chat open and confirm it starts closed.
+
 The executable was built with Java 21, Maven and the Vite production build. The React model tests passed. Server integration tests ran on MySQL Community Server 8.4 and file-backed H2 in MySQL mode.
 
 Verified with independent HTTP sessions and WebSocket clients:
