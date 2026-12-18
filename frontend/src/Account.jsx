@@ -113,7 +113,7 @@ export default function Account() {
                     minLength={3}
                     maxLength={32}
                     autoComplete="username"
-                    placeholder="e.g. teja_01"
+                    placeholder="username"
                   />
                 </label>
                 <label>
